@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide Arcade</title>
+<style>
+:root{--blue:#1769e0;--ink:#17243a;--muted:#64748b;--line:#e5eaf2;--bg:#f5f8fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:700}.logo{width:36px;height:36px;border-radius:10px;background:var(--blue);color:white;display:grid;place-items:center;font-size:20px}
+nav{display:flex;gap:22px;color:var(--muted);font-size:14px}
+main{max-width:1100px;margin:42px auto;padding:0 24px}
+.hero{background:linear-gradient(120deg,#145bd0,#398cf5);color:#fff;border-radius:20px;padding:34px 36px;margin-bottom:30px}
+.hero h1{font-size:34px;margin:0 0 9px}.hero p{margin:0;color:#e6f0ff;font-size:15px}
+.search{margin-top:24px;max-width:520px;display:flex;background:white;border-radius:10px;padding:5px}
+.search input{border:0;outline:0;flex:1;padding:12px;font-size:15px;min-width:0}.search span{color:var(--muted);padding:12px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:28px 0 16px}.sectionhead h2{font-size:21px;margin:0}.sectionhead small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.game{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.18s;box-shadow:0 3px 12px #17243a08}
+.game:hover{transform:translateY(-3px);box-shadow:0 10px 25px #17243a12}
+.art{height:145px;display:grid;place-items:center;font-size:54px;color:white;background:linear-gradient(135deg,#164eaa,#3c9bff)}
+.art.drift{background:linear-gradient(135deg,#172b4d,#d05d36)}.art.bike{background:linear-gradient(135deg,#174b3c,#73b64b)}
+.info{padding:17px}.info h3{margin:0 0 7px;font-size:18px}.info p{margin:0 0 15px;color:var(--muted);font-size:13px;line-height:1.5}
+.meta{display:flex;align-items:center;justify-content:space-between}.tag{font-size:11px;background:#edf4ff;color:#1b62c8;padding:6px 9px;border-radius:20px}
+.play{background:var(--blue);color:white;text-decoration:none;padding:9px 15px;border-radius:8px;font-size:13px;font-weight:700}
+.note{margin-top:25px;padding:15px 17px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px;line-height:1.5}
+footer{text-align:center;color:#94a3b8;font-size:12px;padding:30px}
+.hidden{display:none}
+@media(max-width:600px){nav{display:none}.hero{padding:26px 22px}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">▶</div>Slide Arcade</div><nav><span>Home</span><span>Racing</span><span>Arcade</span></nav></header>
+<main>
+<section class="hero"><h1>Find your next game.</h1><p>A simple home for browser games. Pick a game and jump in.</p>
+<div class="search"><span>⌕</span><input id="search" type="search" placeholder="Search games..." aria-label="Search games"></div></section>
+<div class="sectionhead"><h2>Featured games</h2><small id="count">2 games</small></div>
+<section class="grid" id="games">
+<article class="game" data-name="polytrack racing cars track builder"><div class="art">🏎️</div><div class="info"><h3>PolyTrack</h3><p>Race through fast, low-poly tracks, chase your best time, and build custom courses.</p><div class="meta"><span class="tag">RACING</span><a class="play" href="https://polytrack-labs.github.io/" target="_blank" rel="noopener noreferrer">Play game ↗</a></div></div></article>
+<article class="game" data-name="drift hunters drifting cars driving"><div class="art drift">🚘</div><div class="info"><h3>Drift Hunters MAX</h3><p>Take on drifting challenges and explore a selection of cars and tracks.</p><div class="meta"><span class="tag">DRIVING</span><a class="play" href="https://drifthuntersmax.com/" target="_blank" rel="noopener noreferrer">Play game ↗</a></div></div></article>
+</section>
+<div class="note">Games open on their own websites. Availability depends on your browser and network settings; this page does not bypass school or network restrictions.</div>
+</main>
+<footer>Slide Arcade · Unofficial game directory</footer>
+<script>
+const input=document.getElementById('search'), cards=[...document.querySelectorAll('.game')], count=document.getElementById('count');
+input.addEventListener('input',()=>{const q=input.value.toLowerCase().trim();let n=0;cards.forEach(card=>{const show=card.dataset.name.includes(q);card.classList.toggle('hidden',!show);if(show)n++});count.textContent=n+' game'+(n===1?'':'s')});
+</script>
+</body>
+</html>
